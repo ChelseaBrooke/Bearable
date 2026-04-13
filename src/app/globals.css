@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Quicksand', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #FFF8F0;
+  color: #3D2C1E;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+@layer utilities {
+  .pattern-diagonal {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 4px,
+      currentColor 4px,
+      currentColor 5px
+    );
+  }
+
+  .pattern-dots {
+    background-image: radial-gradient(
+      currentColor 1.5px,
+      transparent 1.5px
+    );
+    background-size: 8px 8px;
+  }
+
+  .pattern-crosshatch {
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 4px,
+        currentColor 4px,
+        currentColor 5px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 4px,
+        currentColor 4px,
+        currentColor 5px
+      );
+  }
+
+  .pattern-horizontal {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 4px,
+      currentColor 4px,
+      currentColor 5px
+    );
+  }
+}
+
+/* Calendar block patterns (accessible overlays) */
+.cal-block-userA {
+  background-color: #B8DBFF;
+  border-left: 3px solid #4A7AB5;
+}
+
+.cal-block-userB {
+  background-color: #FFF0C2;
+  border-left: 3px solid #E5A853;
+}
+
+.cal-block-both-busy {
+  background-color: #D5CCFF;
+  border-left: 3px solid #6B5CA8;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 3px,
+    rgba(107, 92, 168, 0.15) 3px,
+    rgba(107, 92, 168, 0.15) 4px
+  );
+}
+
+.cal-block-shared-free {
+  background-color: #D4F3ED;
+  border-left: 3px solid #339985;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF8F0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FFDDB3;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFC880;
+}
+
+/* Bear ear decoration */
+.bear-ears::before,
+.bear-ears::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #E5A853;
+  border-radius: 50%;
+  top: -8px;
+}
+
+.bear-ears::before {
+  left: 8px;
+}
+
+.bear-ears::after {
+  right: 8px;
+}
+
+/* Paw print animation for loading */
+@keyframes paw-bounce {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.5; }
+  50% { transform: translateY(-8px) scale(1.1); opacity: 1; }
+}
+
+.paw-1 { animation: paw-bounce 1.2s ease-in-out 0s infinite; }
+.paw-2 { animation: paw-bounce 1.2s ease-in-out 0.2s infinite; }
+.paw-3 { animation: paw-bounce 1.2s ease-in-out 0.4s infinite; }
+
+/* Smooth page transitions */
+.page-enter {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid #E5A853;
+  outline-offset: 2px;
+  border-radius: 4px;
+}

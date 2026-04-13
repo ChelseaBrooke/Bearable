@@ -1,0 +1,80 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["multiSchema"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+  schemas   = ["bearable"]
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  displayName  String?
+  timezone     String   @default("America/New_York")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  uploads        ScheduleUpload[]
+  scheduleBlocks ScheduleBlock[]
+  pairingsAsOne  Pairing[]        @relation("UserOne")
+  pairingsAsTwo  Pairing[]        @relation("UserTwo")
+
+  @@schema("bearable")
+}
+
+model Pairing {
+  id        String   @id @default(cuid())
+  userOneId String
+  userTwoId String?
+  pairCode  String   @unique
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userOne User  @relation("UserOne", fields: [userOneId], references: [id])
+  userTwo User? @relation("UserTwo", fields: [userTwoId], references: [id])
+
+  @@schema("bearable")
+}
+
+model ScheduleUpload {
+  id               String    @id @default(cuid())
+  userId           String
+  imagePath        String
+  uploadType       String
+  sourceTimezone   String
+  isActive         Boolean   @default(true)
+  processingStatus String    @default("pending")
+  processedAt      DateTime?
+  createdAt        DateTime  @default(now())
+  replacedAt       DateTime?
+
+  user   User            @relation(fields: [userId], references: [id])
+  blocks ScheduleBlock[]
+
+  @@schema("bearable")
+}
+
+model ScheduleBlock {
+  id               String  @id @default(cuid())
+  scheduleUploadId String
+  userId           String
+  dayOfWeek        Int
+  date             String?
+  startTime        String
+  endTime          String
+  blockType        String  @default("busy")
+  title            String?
+  confidence       Float?
+  createdAt        DateTime @default(now())
+
+  scheduleUpload ScheduleUpload @relation(fields: [scheduleUploadId], references: [id], onDelete: Cascade)
+  user           User           @relation(fields: [userId], references: [id])
+
+  @@schema("bearable")
+}
